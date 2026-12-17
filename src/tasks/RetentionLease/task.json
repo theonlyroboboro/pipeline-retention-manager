@@ -11,7 +11,7 @@
   "version": {
     "Major": 1,
     "Minor": 0,
-    "Patch": 6
+    "Patch": 7
   },
   "instanceNameFormat": "Create Retention Lease: $(daysValid) days",
   "inputs": [
@@ -26,7 +26,7 @@
   ],
   "demands": [],
   "execution": {
-    "Node20_1": {
+    "Node24": {
       "target": "index.js"
     }
   },
