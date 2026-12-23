@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # renovate: datasource=npm depName=tfx-cli
+  TFX_CLI_VERSION: 0.24.2
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check that the tag matches the manifest version
+        run: |
+          version=$(jq -r .version src/vss-extension.json)
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest version $version"
+            exit 1
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Install tfx-cli
+        run: npm install -g "tfx-cli@$TFX_CLI_VERSION"
+
+      - name: Package extension
+        working-directory: src
+        run: tfx extension create --manifest-globs vss-extension.json
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" src/*.vsix --title "$GITHUB_REF_NAME" --generate-notes
