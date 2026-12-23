@@ -1,5 +1,9 @@
 # Pipeline Retention Manager
 
+[![CI](https://github.com/theonlyroboboro/pipeline-retention-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/theonlyroboboro/pipeline-retention-manager/actions/workflows/ci.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=theonlyroboboro_pipeline-retention-manager&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=theonlyroboboro_pipeline-retention-manager)
+[![Release](https://img.shields.io/github/v/release/theonlyroboboro/pipeline-retention-manager)](https://github.com/theonlyroboboro/pipeline-retention-manager/releases/latest)
+
 ## Building package
 
 prerequisite
