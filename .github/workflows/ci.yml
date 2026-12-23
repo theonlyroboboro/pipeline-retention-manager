@@ -31,3 +31,17 @@ jobs:
         with:
           name: pipeline-retention-manager
           path: src/*.vsix
+
+  lint-powershell:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          $findings = Invoke-ScriptAnalyzer -Path src -Recurse -Severity Warning, Error
+          $findings | Format-Table RuleName, Severity, ScriptName, Line, Message -Wrap
+          if ($findings) { exit 1 }
