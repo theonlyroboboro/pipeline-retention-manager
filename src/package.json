@@ -4,6 +4,6 @@
   "description": "Azure DevOps task to create retention leases",
   "main": "index.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   }
 }
