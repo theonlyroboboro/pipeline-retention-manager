@@ -30,4 +30,4 @@ $newLease = Invoke-RestMethod `
 
 $newLeaseId = $newLease.value[0].leaseId
 
-Write-Host "##vso[task.setvariable variable=newLeaseId;isOutput=true]$newLeaseId"
+Write-Output "##vso[task.setvariable variable=newLeaseId;isOutput=true]$newLeaseId"
